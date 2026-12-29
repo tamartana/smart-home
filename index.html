@@ -1,139 +1,215 @@
-let lang = 'en';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHERIA OS | Architectural Lighting &amp; Climate Intelligence • London</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090a0f'/%3E%3Ccircle cx='32' cy='32' r='14' stroke='%2338bdf8' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-// 1. რეალური REST API (Open-Meteo) — ლონდონის ცოცხალი ამინდის მონაცემები
-async function fetchLondonTelemetry() {
-  const statusEl = document.getElementById('apiStatus');
-  try {
-    const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=-0.1276&current_weather=true');
-    const data = await res.json();
-    const cw = data.current_weather;
+  <div class="top-bar">
+    <span>CONCEPT TECH SHOWCASE BY TAMARTANA STUDIO • LIVE API TELEMETRY</span>
+    <a href="https://tamartana.github.io/my-portfolio/" target="_blank">Studio Portfolio ↗</a>
+  </div>
 
-    document.getElementById('ldnTemp').innerText = `${cw.temperature}°C`;
-    document.getElementById('ldnWind').innerText = `${cw.windspeed} km/h`;
-    document.getElementById('ldnDay').innerText = cw.is_day ? 'DAYLIGHT' : 'NOCTURNAL';
-    document.getElementById('ldnCondition').innerText = lang === 'en'
-      ? `Live coordinates: 51.51°N, 0.13°W • Code ${cw.weathercode}`
-      : `ცოცხალი კოორდინატები: 51.51°N, 0.13°W • კოდი ${cw.weathercode}`;
+  <header>
+    <div class="logo">
+      <span class="pulse-dot"></span>
+      AETHERIA <span>OS v4.2</span>
+    </div>
+    <div class="header-actions">
+      <nav>
+        <a href="#bento" id="nav-sys">Live Telemetry</a>
+        <a href="#simulator" id="nav-sim">Room Controller</a>
+        <a href="#specs" id="nav-spec">Architecture</a>
+      </nav>
+      <div class="lang-toggle">
+        <button class="l-btn active" id="btn-en" onclick="setTechLang('en')">EN</button>
+        <button class="l-btn" id="btn-ka" onclick="setTechLang('ka')">KA</button>
+      </div>
+    </div>
+  </header>
 
-    // AI რეკომენდაცია რეალური ტემპერატურისა და დღე-ღამის მიხედვით
-    if (!cw.is_day) {
-      document.getElementById('aiRecommendation').innerText = '2400K Warm Circadian';
-    } else if (cw.temperature < 14) {
-      document.getElementById('aiRecommendation').innerText = 'Thermal Boost + 4200K';
-    } else {
-      document.getElementById('aiRecommendation').innerText = 'Daylight Harvest 5000K';
-    }
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="badge" id="hero-badge">LONDON PROPTECH • REAL-TIME ENVIRONMENTAL API</div>
+      <h1 id="hero-title">Adaptive Spatial Intelligence <span>for Modern Architecture.</span></h1>
+      <p id="hero-sub">Aetheria OS synchronises circadian architectural lighting and radiant climate zones with live London meteorological telemetry—reducing commercial energy load by up to 34%.</p>
+      <div class="hero-btns">
+        <a href="#bento" class="btn-primary" id="hero-cta1">Inspect Live Node</a>
+        <a href="#simulator" class="btn-secondary" id="hero-cta2">Launch Controller</a>
+      </div>
+    </section>
 
-    statusEl.innerText = 'ONLINE • LIVE';
-  } catch (err) {
-    statusEl.innerText = 'FALLBACK MODE';
-    document.getElementById('ldnTemp').innerText = '13.5°C';
-    document.getElementById('ldnWind').innerText = '14 km/h';
-    document.getElementById('ldnDay').innerText = 'LONDON GMT';
-    document.getElementById('aiRecommendation').innerText = '3200K Balanced';
-  }
-}
+    <!-- BENTO GRID + LIVE LONDON WEATHER API -->
+    <section id="bento">
+      <div class="sec-header">
+        <span class="mono-tag" id="bento-tag">// 01. LIVE TELEMETRY &amp; BENTO MATRIX</span>
+        <h2 id="bento-title">London Canary Wharf Node</h2>
+      </div>
 
-// 2. 24-საათიანი ენერგომოხმარების გრაფიკის გენერაცია
-function renderEnergyChart() {
-  const hourlyLoads = [32, 28, 25, 24, 30, 48, 68, 82, 76, 70, 65, 62, 66, 74, 85, 92, 88, 75, 60, 48, 40, 35];
-  const chart = document.getElementById('energyChart');
-  chart.innerHTML = hourlyLoads.map(val => `<div class="chart-col" style="height:${val}%"></div>`).join('');
-}
+      <div class="bento-grid">
+        <!-- ბარათი 1: რეალური API ამინდი ლონდონში -->
+        <div class="bento-card span-2 api-card">
+          <div class="card-top">
+            <span class="mono-label">OPEN-METEO REST API • LIVE LONDON DATA</span>
+            <span class="status-pill" id="apiStatus">SYNCING...</span>
+          </div>
+          <div class="weather-display">
+            <div>
+              <div class="big-metric" id="ldnTemp">--°C</div>
+              <div class="metric-desc" id="ldnCondition">Fetching London atmospheric sensors...</div>
+            </div>
+            <div class="api-meta-grid">
+              <div class="mini-stat">
+                <span id="lbl-wind">WIND VELOCITY</span>
+                <strong id="ldnWind">-- km/h</strong>
+              </div>
+              <div class="mini-stat">
+                <span id="lbl-cycle">SOLAR PHASE</span>
+                <strong id="ldnDay">--</strong>
+              </div>
+              <div class="mini-stat">
+                <span id="lbl-ai">AUTO-PRESET</span>
+                <strong id="aiRecommendation" style="color:#38bdf8;">Calibrating...</strong>
+              </div>
+            </div>
+          </div>
+        </div>
 
-// 3. ინტერაქციული ოთახის სიმულატორი
-function applyPreset(k, b, t, btn) {
-  document.getElementById('kelvinSlider').value = k;
-  document.getElementById('brightSlider').value = b;
-  document.getElementById('tempSlider').value = t;
-  document.querySelectorAll('.preset-btn').forEach(el => el.classList.remove('active'));
-  btn.classList.add('active');
-  updateRoom();
-}
+        <!-- ბარათი 2: ენერგოეფექტურობა -->
+        <div class="bento-card">
+          <div class="card-top">
+            <span class="mono-label" id="lbl-eff">EFFICIENCY INDEX</span>
+          </div>
+          <div class="big-metric accent-cyan">-34.2%</div>
+          <p class="card-copy" id="copy-eff">Automated lumen harvesting adjusts LED output based on external cloud cover over Greater London.</p>
+        </div>
 
-function updateRoom() {
-  const k = parseInt(document.getElementById('kelvinSlider').value, 10);
-  const b = parseInt(document.getElementById('brightSlider').value, 10);
-  const t = parseFloat(document.getElementById('tempSlider').value).toFixed(1);
+        <!-- ბარათი 3: Circadian Spectrum -->
+        <div class="bento-card">
+          <div class="card-top">
+            <span class="mono-label" id="lbl-spec">CIRCADIAN SPECTRUM</span>
+          </div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-labels">
+            <span>2200K Amber</span>
+            <span>4000K Neutral</span>
+            <span>6000K Crisp</span>
+          </div>
+          <p class="card-copy" style="margin-top:14px;" id="copy-spec">Zero-flicker DALI-2 dimming calibrated to human melatonin cycles.</p>
+        </div>
 
-  document.getElementById('valKelvin').innerText = `${k} K`;
-  document.getElementById('valBright').innerText = `${b} %`;
-  document.getElementById('valTemp').innerText = `${t} °C`;
-  document.getElementById('hudReadout').innerText = `${k}K • ${b}% • ${t}°C`;
+        <!-- ბარათი 4: საათობრივი დატვირთვის გრაფიკი -->
+        <div class="bento-card span-2">
+          <div class="card-top">
+            <span class="mono-label" id="lbl-chart">24H POWER LOAD TELEMETRY (kWh)</span>
+            <span class="mono-label" style="color:#38bdf8;" id="liveWattDisplay">ACTIVE DRAW: 1.42 kW</span>
+          </div>
+          <div class="bar-chart" id="energyChart">
+            <!-- JS-ით ივსება -->
+          </div>
+        </div>
+      </div>
+    </section>
 
-  // ფერის შეცვლა კელვინის მიხედვით (თბილი ქარვისფერიდან ცივ ცისფრამდე)
-  const orb = document.getElementById('lightOrb');
-  const scale = 0.6 + (b / 100) * 0.8;
-  const opacity = 0.25 + (b / 100) * 0.7;
+    <!-- ინტერაქციული ოთახის კონტროლერი -->
+    <section id="simulator">
+      <div class="sec-header">
+        <span class="mono-tag" id="sim-tag">// 02. INTERACTIVE HARDWARE SIMULATOR</span>
+        <h2 id="sim-title">Spatial Zone Controller</h2>
+      </div>
 
-  let colorRgb = '251, 191, 36'; // თბილი 2700K
-  if (k >= 4800) colorRgb = '125, 211, 252'; // ცივი დღის სინათლე
-  else if (k >= 3500) colorRgb = '254, 243, 199'; // ნეიტრალური
+      <div class="sim-layout">
+        <!-- ცოცხალი ვიზუალური ოთახის პრევიუ -->
+        <div class="room-preview" id="roomCanvas">
+          <div class="room-hud">
+            <span id="hudZone">ZONE 01 • PENTHOUSE ATRIUM</span>
+            <span id="hudReadout">4000K • 75% • 21.5°C</span>
+          </div>
+          <div class="light-orb" id="lightOrb"></div>
+          <div class="room-floor"></div>
+        </div>
 
-  orb.style.background = `radial-gradient(circle, rgba(${colorRgb}, ${opacity}) 0%, rgba(${colorRgb}, 0) 70%)`;
-  orb.style.transform = `scale(${scale})`;
+        <!-- მართვის პანელი -->
+        <div class="controls-panel">
+          <div class="preset-row">
+            <button class="preset-btn active" onclick="applyPreset(2700, 55, 22, this)" id="pre-eve">Evening Lounge</button>
+            <button class="preset-btn" onclick="applyPreset(5200, 95, 20, this)" id="pre-focus">Studio Focus</button>
+            <button class="preset-btn" onclick="applyPreset(2200, 25, 19, this)" id="pre-night">Night Sanctuary</button>
+          </div>
 
-  // ენერგიის გამოთვლა
-  const kw = ((b / 100) * 0.65 + (Math.abs(t - 18) * 0.14)).toFixed(2);
-  document.getElementById('zoneKw').innerText = `${kw} kW / hr`;
-  document.getElementById('liveWattDisplay').innerText = `ACTIVE DRAW: ${(parseFloat(kw) + 0.64).toFixed(2)} kW`;
-}
+          <div class="slider-group">
+            <div class="slider-head">
+              <label id="lbl-kelvin">Color Temperature (Kelvin)</label>
+              <span class="mono-val" id="valKelvin">2700 K</span>
+            </div>
+            <input type="range" id="kelvinSlider" min="2200" max="6000" step="100" value="2700" oninput="updateRoom()">
+          </div>
 
-function deployScene() {
-  const toast = document.getElementById('deployToast');
-  const readout = document.getElementById('hudReadout').innerText;
-  toast.style.display = 'block';
-  toast.innerText = lang === 'en'
-    ? `✓ DALI-2 Packet Transmitted: [${readout}] synced to Zone 01.`
-    : `✓ DALI-2 პაკეტი გაგზავნილია: [${readout}] სინქრონიზებულია.`;
-}
+          <div class="slider-group">
+            <div class="slider-head">
+              <label id="lbl-bright">Lumen Intensity</label>
+              <span class="mono-val" id="valBright">55 %</span>
+            </div>
+            <input type="range" id="brightSlider" min="10" max="100" step="5" value="55" oninput="updateRoom()">
+          </div>
 
-// 4. ორენოვანი რეჟიმი (EN / KA)
-function setTechLang(l) {
-  lang = l;
-  document.getElementById('btn-en').classList.toggle('active', l === 'en');
-  document.getElementById('btn-ka').classList.toggle('active', l === 'ka');
-  document.getElementById('deployToast').style.display = 'none';
+          <div class="slider-group">
+            <div class="slider-head">
+              <label id="lbl-temp">Radiant Climate Target</label>
+              <span class="mono-val" id="valTemp">22.0 °C</span>
+            </div>
+            <input type="range" id="tempSlider" min="17" max="26" step="0.5" value="22" oninput="updateRoom()">
+          </div>
 
-  if (l === 'en') {
-    document.getElementById('nav-sys').innerText = 'Live Telemetry';
-    document.getElementById('nav-sim').innerText = 'Room Controller';
-    document.getElementById('nav-spec').innerText = 'Architecture';
-    document.getElementById('hero-title').innerHTML = 'Adaptive Spatial Intelligence <span>for Modern Architecture.</span>';
-    document.getElementById('hero-sub').innerText = 'Aetheria OS synchronises circadian architectural lighting and radiant climate zones with live London meteorological telemetry—reducing commercial energy load by up to 34%.';
-    document.getElementById('hero-cta1').innerText = 'Inspect Live Node';
-    document.getElementById('hero-cta2').innerText = 'Launch Controller';
-    document.getElementById('bento-title').innerText = 'London Canary Wharf Node';
-    document.getElementById('sim-title').innerText = 'Spatial Zone Controller';
-    document.getElementById('pre-eve').innerText = 'Evening Lounge';
-    document.getElementById('pre-focus').innerText = 'Studio Focus';
-    document.getElementById('pre-night').innerText = 'Night Sanctuary';
-    document.getElementById('lbl-kelvin').innerText = 'Color Temperature (Kelvin)';
-    document.getElementById('lbl-bright').innerText = 'Lumen Intensity';
-    document.getElementById('lbl-temp').innerText = 'Radiant Climate Target';
-    document.getElementById('deployBtn').innerText = 'Deploy Scene';
-  } else {
-    document.getElementById('nav-sys').innerText = 'ტელემეტრია';
-    document.getElementById('nav-sim').innerText = 'კონტროლერი';
-    document.getElementById('nav-spec').innerText = 'არქიტექტურა';
-    document.getElementById('hero-title').innerHTML = 'ადაპტური სივრცითი ინტელექტი <span>თანამედროვე არქიტექტურისთვის.</span>';
-    document.getElementById('hero-sub').innerText = 'Aetheria OS აკავშირებს არქიტექტურულ განათებასა და კლიმატ-კონტროლს ლონდონის ცოცხალ მეტეოროლოგიურ მონაცემებთან და ამცირებს ენერგომოხმარებას 34%-მდე.';
-    document.getElementById('hero-cta1').innerText = 'ცოცხალი სისტემის ნახვა';
-    document.getElementById('hero-cta2').innerText = 'კონტროლერის გახსნა';
-    document.getElementById('bento-title').innerText = 'ლონდონის Canary Wharf კვანძი';
-    document.getElementById('sim-title').innerText = 'სივრცის მართვის პულტი';
-    document.getElementById('pre-eve').innerText = 'საღამოს რეჟიმი';
-    document.getElementById('pre-focus').innerText = 'სამუშაო ფოკუსი';
-    document.getElementById('pre-night').innerText = 'ღამის სიმშვიდე';
-    document.getElementById('lbl-kelvin').innerText = 'ფერის ტემპერატურა (კელვინი)';
-    document.getElementById('lbl-bright').innerText = 'განათების სიკაშკაშე';
-    document.getElementById('lbl-temp').innerText = 'კლიმატის სამიზნე ტემპერატურა';
-    document.getElementById('deployBtn').innerText = 'სცენარის გაშვება';
-  }
-  fetchLondonTelemetry();
-}
+          <div class="telemetry-footer">
+            <div>
+              <span class="mono-label" id="lbl-est-kw">ESTIMATED ZONE DRAW</span>
+              <strong id="zoneKw" class="accent-cyan">0.78 kW / hr</strong>
+            </div>
+            <button class="btn-primary" onclick="deployScene()" id="deployBtn">Deploy Scene</button>
+          </div>
+          <div class="deploy-toast" id="deployToast"></div>
+        </div>
+      </div>
+    </section>
 
-// ინიციალიზაცია
-renderEnergyChart();
-updateRoom();
-fetchLondonTelemetry();
+    <!-- ტექნიკური სპეციფიკაციები -->
+    <section id="specs">
+      <div class="sec-header">
+        <span class="mono-tag">// 03. SYSTEM ARCHITECTURE</span>
+        <h2 id="spec-title">Hardware &amp; Protocol Stack</h2>
+      </div>
+      <div class="specs-grid">
+        <div class="spec-box">
+          <span class="mono-label">PROTOCOL 01</span>
+          <h3>DALI-2 &amp; Matter Thread</h3>
+          <p id="sp1">Sub-15ms wireless mesh latency across multi-storey London commercial and residential developments.</p>
+        </div>
+        <div class="spec-box">
+          <span class="mono-label">PROTOCOL 02</span>
+          <h3>Open-Meteo Edge Sync</h3>
+          <p id="sp2">Continuous geolocation weather polling pre-conditions thermal mass 45 minutes prior to cold fronts.</p>
+        </div>
+        <div class="spec-box">
+          <span class="mono-label">PROTOCOL 03</span>
+          <h3>Zero-Cloud Local Fallback</h3>
+          <p id="sp3">Full offline operation on local KNX / Zigbee gateways with encrypted TLS 1.3 telemetry.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>AETHERIA OS • CONCEPT TECH SHOWCASE BY TAMARTANA STUDIO</span>
+    <span>MODULAR ARCHITECTURE: HTML5 • CSS3 GRID • ASYNC REST API</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
